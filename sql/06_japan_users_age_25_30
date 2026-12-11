@@ -1,0 +1,19 @@
+-- Q6. Pengguna dari Jepang Usia 25-30 Tahun
+-- Tujuan : Mencari user yang berasal dari Jepang dan berumur 25 sampai 30 tahun.
+-- Teknik : SELECT, WHERE, BETWEEN, AND, LIMIT
+
+SELECT
+  first_name,   -- Nama depan pengguna
+  last_name,    -- Nama belakang pengguna
+  email,        -- Informasi kontak
+  age,          -- Usia pengguna
+  gender,       -- Jenis kelamin
+  country       -- Negara asal
+FROM `bigquery-public-data.thelook_ecommerce.users`
+-- Dua kondisi digabung dengan AND: keduanya harus terpenuhi.
+WHERE country = 'Japan'
+  -- BETWEEN bersifat inklusif: usia 25 dan 30 ikut tercakup.
+  AND age BETWEEN 25 AND 30
+-- LIMIT 10 menampilkan 10 baris saja sebagai cuplikan.
+-- Catatan: tanpa ORDER BY, urutan 10 baris ini tidak dijamin konsisten.
+LIMIT 10;
