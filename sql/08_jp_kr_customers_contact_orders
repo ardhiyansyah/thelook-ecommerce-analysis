@@ -1,0 +1,40 @@
+-- Q8. Kontak & Pesanan Pelanggan Jepang dan Korea Selatan (Usia 25-30)
+-- Tim    : Marketing
+-- Tujuan : Mendapatkan informasi kontak dan detail pesanan pelanggan dari
+--          Jepang dan Korea Selatan, usia 25-30 tahun, dengan status
+--          pengiriman "Shipped" atau "Complete".
+-- Teknik : Multi-table INNER JOIN, IN, BETWEEN, LIMIT
+-- Catatan: Karena ada JOIN ke order_items, satu pesanan dapat muncul
+--          di beberapa baris (satu baris per item produk). Kolom
+--          num_of_item berisi total item per pesanan, sehingga nilainya
+--          berulang pada setiap baris item dari pesanan yang sama.
+
+SELECT
+  u.id AS user_id,
+  o.order_id,
+  oi.product_id,
+  u.first_name,
+  u.last_name,
+  u.email,
+  u.age,
+  u.gender,
+  u.country,
+  o.status,
+  p.brand,
+  o.num_of_item      -- Jumlah item dalam pesanan
+FROM `bigquery-public-data.thelook_ecommerce.users` AS u
+-- Hubungkan pengguna ke pesanannya.
+INNER JOIN `bigquery-public-data.thelook_ecommerce.orders` AS o
+  ON u.id = o.user_id
+-- Hubungkan pesanan ke item-itemnya (diperlukan untuk mendapat product_id).
+INNER JOIN `bigquery-public-data.thelook_ecommerce.order_items` AS oi
+  ON o.order_id = oi.order_id
+-- Hubungkan item ke produknya (diperlukan untuk mendapat brand).
+INNER JOIN `bigquery-public-data.thelook_ecommerce.products` AS p
+  ON oi.product_id = p.id
+-- IN lebih ringkas daripada beberapa OR untuk memeriksa beberapa nilai.
+WHERE u.country IN ('Japan', 'South Korea')
+  AND o.status IN ('Shipped', 'Complete')
+  AND u.age BETWEEN 25 AND 30
+-- Cuplikan 50 baris. Tanpa ORDER BY, urutannya tidak dijamin konsisten.
+LIMIT 50;
