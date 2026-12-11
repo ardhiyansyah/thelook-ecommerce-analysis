@@ -1,0 +1,19 @@
+-- =====================================================================
+-- Q7. Pesanan Berstatus "Shipped" dari Pengguna Jepang
+-- Tujuan : Mengetahui pesanan yang statusnya sudah dikirim (Shipped)
+--          untuk pengguna yang berasal dari Jepang.
+-- Teknik : INNER JOIN, ON, alias tabel, WHERE
+
+SELECT
+  u.id AS user_id,   -- ID pengguna (alias agar jelas saat dibaca)
+  u.first_name,
+  u.last_name,
+  u.email,
+  u.country,
+  o.status           -- Status pesanan
+FROM `bigquery-public-data.thelook_ecommerce.users` AS u   -- alias "u" = users
+-- INNER JOIN hanya mempertahankan pengguna yang punya pesanan.
+INNER JOIN `bigquery-public-data.thelook_ecommerce.orders` AS o  -- alias "o" = orders
+  ON u.id = o.user_id   -- kunci relasi: users.id -> orders.user_id
+WHERE u.country = 'Japan'
+  AND o.status = 'Shipped';
